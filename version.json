@@ -1,7 +1,7 @@
 {
-  "version": "2.1.2",
-  "date": "2026-11-22",
-  "note": "현재 화면 기준 배포본 — 함께 쓰는 사이트를 메인 프로그램 카드로, 하단 좌·우 배치·제작자/날짜 간격 정리 반영",
-  "html": "releases/S-Tec-Proposal-Production-System_v2.1.2.html",
-  "apk": "releases/S-Tec-Proposal-Production-System_v2.1.2.apk"
+  "version": "2.1.3",
+  "date": "2026-12-25",
+  "note": "안정화 — 15개 프로그램 공통 오류 방어(예기치 않은 오류에도 화면이 멈추지 않고 기록 · 저장공간 가득 참 알림), 공통 상단 버튼 최신화, 통합 로그인 · 인원명부 · 기준정보 연결 보강 · 내 정보로 담당자 자동 채움 반영 · 견적 3종 연동 재점검(제안서 Word · PPT · PDF)",
+  "html": "releases/S-Tec-Proposal-Production-System_v2.1.3.html",
+  "apk": "releases/S-Tec-Proposal-Production-System_v2.1.3.apk"
 }
