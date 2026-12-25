@@ -8,9 +8,9 @@
 <title>S-Tec Proposal Production System · 에스텍 제안서 제작시스템</title>
 <meta name="description" content="에스텍 그룹 제안서 제작시스템 — 용역인력 견적·업무량 기반 산정·단기인력 견적과 연동해 업종·산업별 제안서(Word)·발표자료(PPT·PDF) 제작">
 <meta name="theme-color" content="#0B1F8A">
-<link rel="manifest" href="manifest.webmanifest?v=2.1.2">
-<link rel="icon" href="icons/favicon-48.png?v=2.1.2">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2.1.2">
+<link rel="manifest" href="manifest.webmanifest?v=2.1.3">
+<link rel="icon" href="icons/favicon-48.png?v=2.1.3">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2.1.3">
 <style>
 /* =====================================================================
    S-Tec Proposal Production System — 화면 디자인
@@ -1207,5 +1207,30 @@ html body :is(input,select,textarea)::placeholder{letter-spacing:0}`;
   var first = function () { apply(); setTimeout(function () { try { dispatchEvent(new Event('resize')); } catch (e) { } }, 400); };   /* 지도 크기 다시 맞추기 */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(first, 0); }); else setTimeout(first, 0);
 })();</script><!-- STEC-LAYOUT END -->
+<!-- STEC-INSTALL START — 휴대폰 크롬 「앱 설치」 버튼 · Designed & Developed by Rat Rae Choi -->
+<style>
+#stecInstall{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:none;align-items:center;gap:8px;
+  background:#0b1757;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.28);font:700 14px/1.2 "Noto Sans KR",sans-serif;white-space:nowrap}
+#stecInstall.on{display:flex}
+#stecInstall button{font:inherit;border:0;border-radius:999px;cursor:pointer}
+#stecInstallGo{background:#3fb35a;color:#fff;padding:8px 14px}
+#stecInstallX{background:transparent;color:#b9c3ec;padding:6px 8px;font-size:16px}
+</style>
+<div id="stecInstall" role="region" aria-label="앱 설치"><span>📲 이 기기에 앱으로 설치</span><button id="stecInstallGo" type="button">설치</button><button id="stecInstallX" type="button" aria-label="닫기">✕</button></div>
+<script>
+(function(){
+  try {
+    if (window.Capacitor || location.protocol !== 'https:') return;
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    var box = document.getElementById('stecInstall'), ev = null, KEY = 'stec_install_hide:' + location.pathname;
+    var hidden = function(){ try { return Date.now() < +(localStorage.getItem(KEY) || 0); } catch(e) { return false; } };
+    window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); ev = e; if (!standalone && !hidden()) box.classList.add('on'); });
+    document.getElementById('stecInstallGo').onclick = function(){ if (!ev) return; box.classList.remove('on'); ev.prompt(); ev.userChoice.finally(function(){ ev = null; }); };
+    document.getElementById('stecInstallX').onclick = function(){ box.classList.remove('on'); try { localStorage.setItem(KEY, String(Date.now() + 7 * 864e5)); } catch(e) {} };
+    window.addEventListener('appinstalled', function(){ box.classList.remove('on'); ev = null; });
+  } catch(e) {}
+})();
+</script>
+<!-- STEC-INSTALL END -->
 </body>
 </html>
